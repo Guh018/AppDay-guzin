@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Honda Motos — App Day</title>
+<style>
+  :root { --red: #e40521; --dark: #0b1b33; --gray: #14284a; --text: #e8edf5; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Segoe UI", Roboto, Arial, sans-serif; background: var(--dark); color: var(--text); line-height: 1.6; }
+
+  nav { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 14px 6%; background: rgba(11,27,51,.94); backdrop-filter: blur(6px); border-bottom: 1px solid #243d66; }
+  nav .brand { font-weight: 800; letter-spacing: 3px; font-size: 1.2rem; color: var(--red); }
+  nav ul { display: flex; gap: 24px; list-style: none; }
+  nav a { color: var(--text); text-decoration: none; font-size: .95rem; transition: color .2s; }
+  nav a:hover { color: var(--red); }
+
+  .hero { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 6%;
+    background: radial-gradient(circle at 70% 20%, #4a0f1c 0%, transparent 55%), linear-gradient(160deg, #0b1b33, #14284a); }
+  .hero .moto { font-size: 4.5rem; animation: rodar 2.4s ease-in-out infinite alternate; }
+  @keyframes rodar { from { transform: translateX(-30px); } to { transform: translateX(30px); } }
+  .hero h1 { font-size: clamp(2.4rem, 8vw, 5.5rem); letter-spacing: 4px; color: #fff; }
+  .hero h1 span { color: var(--red); }
+  .hero p { max-width: 640px; margin: 18px 0 32px; font-size: 1.15rem; color: #bfc1c7; }
+  .btn { display: inline-block; padding: 13px 34px; background: var(--red); color: #fff; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: transform .2s, background .2s; }
+  .btn:hover { transform: translateY(-2px); background: #ff1a38; }
+
+  section { padding: 80px 6%; }
+  section h2 { font-size: 2rem; }
+  section h2::after { content: ""; display: block; width: 60px; height: 4px; background: var(--red); margin-top: 10px; border-radius: 2px; }
+  .sub { color: #9a9ca3; margin: 14px 0 36px; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .stat { background: var(--gray); border-radius: 12px; padding: 28px; text-align: center; border-top: 3px solid var(--red); }
+  .stat strong { display: block; font-size: 2.2rem; color: #fff; }
+  .stat span { color: #9a9ca3; font-size: .9rem; }
+
+  .timeline { border-left: 3px solid var(--red); margin-left: 12px; padding-left: 28px; }
+  .event { position: relative; margin-bottom: 32px; }
+  .event::before { content: ""; position: absolute; left: -38px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px var(--dark); }
+  .event h3 { color: #fff; }
+  .event .year { color: var(--red); font-weight: 700; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .filters button { padding: 8px 20px; border-radius: 30px; border: 1px solid #3a3d44; background: transparent; color: var(--text); cursor: pointer; transition: all .2s; }
+  .filters button.active, .filters button:hover { background: var(--red); border-color: var(--red); color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+  .card { background: var(--gray); border-radius: 12px; padding: 24px; transition: transform .25s, box-shadow .25s; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 10px 30px rgba(228,5,33,.2); }
+  .card .emoji { font-size: 2.6rem; }
+  .card h3 { margin: 10px 0 4px; color: #fff; }
+  .card .tag { display: inline-block; font-size: .75rem; background: #243d66; padding: 3px 10px; border-radius: 20px; color: #ff6b7d; margin-bottom: 8px; }
+  .card p { font-size: .92rem; color: #b5b7bd; }
+
+  /* Comparador */
+  .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; max-width: 760px; }
+  .compare select { width: 100%; padding: 11px; border-radius: 8px; background: #1c365f; color: var(--text); border: 1px solid #2d4a7c; font-size: 1rem; margin-bottom: 12px; }
+  .box { background: var(--gray); border-radius: 12px; padding: 22px; min-height: 150px; }
+  .box h3 { color: #fff; margin-bottom: 8px; }
+  .box li { list-style: none; padding: 5px 0; border-bottom: 1px solid #243d66; font-size: .93rem; }
+  .box li b { color: var(--red); }
+
+  .quiz { background: var(--gray); max-width: 680px; border-radius: 14px; padding: 32px; }
+  .quiz h3 { margin-bottom: 18px; color: #fff; }
+  .options { display: grid; gap: 10px; }
+  .options button { text-align: left; padding: 13px 16px; background: #1c365f; border: 1px solid #2d4a7c; border-radius: 8px; color: var(--text); cursor: pointer; font-size: 1rem; transition: background .2s; }
+  .options button:hover:not(:disabled) { background: #27467a; }
+  .options button.correct { background: #1e6b3a; border-color: #2e9d58; }
+  .options button.wrong { background: #7a1a26; border-color: var(--red); }
+  .quiz .progress { color: #9a9ca3; margin-bottom: 10px; font-size: .9rem; }
+  .quiz .result { font-size: 1.3rem; }
+
+  footer { text-align: center; padding: 36px 6%; border-top: 1px solid #243d66; color: #7d7f86; font-size: .85rem; }
+  @media (max-width: 640px) { nav ul { display: none; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">HONDA MOTOS</div>
+  <ul>
+    <li><a href="#numeros">Resumo</a></li>
+    <li><a href="#historia">História</a></li>
+    <li><a href="#modelos">Modelos</a></li>
+    <li><a href="#comparar">Comparar</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="Segurança.html">Segurança Pública</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="moto">🏍️</div>
+  <h1>HONDA <span>MOTOS</span></h1>
+  <p>Da Super Cub à Africa Twin: conheça a história e os modelos que fizeram da Honda uma das marcas de motocicletas mais importantes do mundo e do Brasil.</p>
+  <a href="#modelos" class="btn">Ver modelos</a>
+</header>
+
+<section id="numeros">
+  <h2>Resumo</h2>
+  <p class="sub">Informações gerais sobre as motos Honda.</p>
+  <div class="stats">
+    <div class="stat"><strong>1948</strong><span>Fundação da Honda no Japão</span></div>
+    <div class="stat"><strong>1958</strong><span>Lançamento da Super Cub</span></div>
+    <div class="stat"><strong>1976</strong><span>Início da produção em Manaus (AM)</span></div>
+    <div class="stat"><strong>CG</strong><span>Linha mais famosa no Brasil</span></div>
+  </div>
+</section>
+
+<section id="historia">
+  <h2>Linha do tempo</h2>
+  <p class="sub">Marcos das motocicletas Honda.</p>
+  <div class="timeline">
+    <div class="event"><span class="year">1948</span><h3>Fundação</h3><p>Soichiro Honda cria a Honda Motor Co. em Hamamatsu, no Japão.</p></div>
+    <div class="event"><span class="year">1958</span><h3>Super Cub</h3><p>Moto simples, econômica e fácil de pilotar, que virou um fenômeno mundial.</p></div>
+    <div class="event"><span class="year">1969</span><h3>CB 750 Four</h3><p>Referência entre as motos de alta cilindrada, marcou época pelo desempenho.</p></div>
+    <div class="event"><span class="year">1975</span><h3>Gold Wing</h3><p>Nasce a moto de turismo de grande porte, símbolo de conforto em viagens.</p></div>
+    <div class="event"><span class="year">1976</span><h3>Chegada ao Brasil</h3><p>A produção de motocicletas começa em Manaus, na Zona Franca.</p></div>
+    <div class="event"><span class="year">1988</span><h3>Africa Twin</h3><p>Surge a trail de aventura inspirada nos rali de longa distância.</p></div>
+    <div class="event"><span class="year">1998</span><h3>Honda Biz</h3><p>A scooter prática de uso urbano conquista o público brasileiro.</p></div>
+  </div>
+</section>
+
+<section id="modelos">
+  <h2>Modelos</h2>
+  <p class="sub">Filtre por categoria.</p>
+  <div class="filters" id="filters">
+    <button class="active" data-cat="todos">Todas</button>
+    <button data-cat="Urbana">Urbanas</button>
+    <button data-cat="Street">Street</button>
+    <button data-cat="Esportiva">Esportivas</button>
+    <button data-cat="Aventura">Aventura</button>
+    <button data-cat="Touring">Touring</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="comparar">
+  <h2>Comparador</h2>
+  <p class="sub">Escolha duas motos e compare.</p>
+  <div class="compare">
+    <div><select id="selA"></select><div class="box" id="boxA"></div></div>
+    <div><select id="selB"></select><div class="box" id="boxB"></div></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>Quiz</h2>
+  <p class="sub">Teste o que você aprendeu.</p>
+  <div class="quiz" id="quizBox"></div>
+</section>
+
+<footer>
+  Projeto educacional — App Day. Honda é marca de seus respectivos proprietários; este site não é oficial.
+</footer>
+
+<script>
+  // ===== Dados =====
+  const motos = [
+    { nome: "Super Cub", cat: "Urbana", emoji: "🛵", ano: "1958", perfil: "Cidade e trabalho",
+      desc: "A moto mais icônica da marca: simples, econômica e fácil de pilotar." },
+    { nome: "Biz", cat: "Urbana", emoji: "🛵", ano: "1998 (no Brasil)", perfil: "Cidade e trabalho",
+      desc: "Scooter prática, econômica e muito usada no dia a dia." },
+    { nome: "CG 160", cat: "Urbana", emoji: "🏍️", ano: "2015 (no Brasil)", perfil: "Cidade e trabalho",
+      desc: "Evolução da linha CG, uma das mais populares do país." },
+    { nome: "PCX", cat: "Urbana", emoji: "🛵", ano: "—", perfil: "Cidade e conforto",
+      desc: "Scooter de visual moderno, com foco em conforto urbano." },
+    { nome: "CB 300F Twister", cat: "Street", emoji: "🏍️", ano: "—", perfil: "Cidade e estrada leve",
+      desc: "Naked de média cilindrada, ágil e com visual esportivo." },
+    { nome: "CB 650R", cat: "Street", emoji: "🏍️", ano: "—", perfil: "Uso misto",
+      desc: "Naked de maior cilindrada, com mais potência e acabamento refinado." },
+    { nome: "CBR 1000RR Fireblade", cat: "Esportiva", emoji: "🏁", ano: "1992 (linha Fireblade)", perfil: "Pista e performance",
+      desc: "Superesportiva criada para alto desempenho, com DNA de competição." },
+    { nome: "XRE 300", cat: "Aventura", emoji: "🏔️", ano: "—", perfil: "Cidade e trilha leve",
+      desc: "Trail versátil, boa para quem alterna asfalto e terra." },
+    { nome: "NXR Bros", cat: "Aventura", emoji: "🏞️", ano: "2003 (no Brasil)", perfil: "Trabalho e trilha",
+      desc: "Moto de uso misto, robusta e muito presente em áreas urbanas e rurais." },
+    { nome: "Africa Twin", cat: "Aventura", emoji: "🌍", ano: "1988", perfil: "Viagem e off-road",
+      desc: "Big trail de aventura, feita para longas distâncias e terrenos variados." },
+    { nome: "Gold Wing", cat: "Touring", emoji: "🛣️", ano: "1975", perfil: "Viagens longas",
+      desc: "Moto de turismo de grande porte, focada em conforto e tecnologia." }
+  ];
+
+  // ===== Cards + filtro =====
+  const grid = document.getElementById("grid");
+  function renderModelos(cat = "todos") {
+    grid.innerHTML = "";
+    motos.filter(m => cat === "todos" || m.cat === cat).forEach(m => {
+      const el = document.createElement("div");
+      el.className = "card";
+      el.innerHTML = `<div class="emoji">${m.emoji}</div><h3>${m.nome}</h3><span class="tag">${m.cat}</span><p>${m.desc}</p>`;
+      grid.appendChild(el);
+    });
+  }
+  document.getElementById("filters").addEventListener("click", e => {
+    if (e.target.tagName !== "BUTTON") return;
+    document.querySelectorAll("#filters button").forEach(b => b.classList.remove("active"));
+    e.target.classList.add("active");
+    renderModelos(e.target.dataset.cat);
+  });
+  renderModelos();
+
+  // ===== Comparador =====
+  const selA = document.getElementById("selA"), selB = document.getElementById("selB");
+  motos.forEach((m, i) => {
+    selA.add(new Option(m.nome, i));
+    selB.add(new Option(m.nome, i));
+  });
+  selA.value = 0; selB.value = 9;
+  function showBox(sel, id) {
+    const m = motos[sel.value];
+    document.getElementById(id).innerHTML = `<h3>${m.nome}</h3><ul>
+      <li><b>Categoria:</b> ${m.cat}</li>
+      <li><b>Referência de ano:</b> ${m.ano}</li>
+      <li><b>Perfil:</b> ${m.perfil}</li>
+      <li>${m.desc}</li></ul>`;
+  }
+  function atualizar() { showBox(selA, "boxA"); showBox(selB, "boxB"); }
+  selA.onchange = selB.onchange = atualizar;
+  atualizar();
+
+  // ===== Quiz =====
+  const perguntas = [
+    { q: "Qual moto Honda lançada em 1958 virou fenômeno mundial?", o: ["CB 750 Four", "Super Cub", "Gold Wing", "Africa Twin"], r: 1 },
+    { q: "Em qual cidade brasileira a Honda produz motos?", o: ["Curitiba", "Salvador", "Manaus", "Porto Alegre"], r: 2 },
+    { q: "Qual é a moto Honda de turismo de grande porte, lançada em 1975?", o: ["Gold Wing", "Biz", "NXR Bros", "PCX"], r: 0 },
+    { q: "Qual modelo é uma big trail de aventura?", o: ["CB 300F Twister", "Biz", "Africa Twin", "PCX"], r: 2 },
+    { q: "A CBR 1000RR Fireblade pertence a qual categoria?", o: ["Urbana", "Touring", "Aventura", "Esportiva"], r: 3 }
+  ];
+  let atual = 0, pontos = 0;
+  const box = document.getElementById("quizBox");
+
+  function mostrarPergunta() {
+    if (atual >= perguntas.length) return mostrarResultado();
+    const p = perguntas[atual];
+    box.innerHTML = `<div class="progress">Pergunta ${atual + 1} de ${perguntas.length}</div><h3>${p.q}</h3><div class="options"></div>`;
+    const opts = box.querySelector(".options");
+    p.o.forEach((texto, i) => {
+      const b = document.createElement("button");
+      b.textContent = texto;
+      b.onclick = () => responder(i, opts);
+      opts.appendChild(b);
+    });
+  }
+  function responder(i, opts) {
+    const p = perguntas[atual];
+    const botoes = opts.querySelectorAll("button");
+    botoes.forEach(b => b.disabled = true);
+    botoes[p.r].classList.add("correct");
+    if (i === p.r) pontos++; else botoes[i].classList.add("wrong");
+    setTimeout(() => { atual++; mostrarPergunta(); }, 1100);
+  }
+  function mostrarResultado() {
+    box.innerHTML = `<div class="result">Você acertou <strong>${pontos}</strong> de ${perguntas.length}! 🏁</div><br><button class="btn" id="again">Jogar de novo</button>`;
+    document.getElementById("again").onclick = () => { atual = 0; pontos = 0; mostrarPergunta(); };
+  }
+  mostrarPergunta();
+</script>
+</body>
+</html>

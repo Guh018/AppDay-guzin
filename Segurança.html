@@ -1,0 +1,987 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bairro Protegido</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(120deg,#071B35,#123B68,#65B5E8);
+    background-attachment: fixed;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    background: linear-gradient(135deg,#101d35,#1768c5);
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #40d9a0;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav button {
+    background: #ffffff20;
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav button:hover,
+nav button.active {
+    background: #ffffff40;
+}
+
+main {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.page {
+    display: none;
+    animation: aparecer .4s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #dbeafe;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 18px;
+}
+
+.card {
+    background: linear-gradient(145deg,#fff,#e9edf2 50%,#d5dbe3);
+    color: #172640;
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #182b4510;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card .icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 15px;
+    color: #66758c;
+}
+
+.card strong {
+    display: block;
+    font-size: 30px;
+    margin-top: 8px;
+    color: #1768c5;
+}
+
+.section {
+    background: linear-gradient(145deg,#fff,#e6e9ee 50%,#cfd5de);
+    color: #172640;
+    border-radius: 18px;
+    padding: 25px;
+    margin-top: 25px;
+    box-shadow: 0 5px 20px #182b4510;
+}
+
+.section h2 {
+    margin-bottom: 18px;
+}
+
+.section p {
+    color: #526176;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 13px;
+}
+
+.action-btn {
+    border: none;
+    cursor: pointer;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+.action-btn:hover {
+    transform: scale(1.03);
+}
+
+.btn-blue { background: #1768c5; color: white; }
+.btn-green { background: #16b981; color: white; }
+.btn-yellow { background: #fff0c2; color: #8b6500; }
+.btn-red { background: #ffe0e0; color: #bb3030; }
+
+.form-area {
+    display: none;
+    margin-top: 25px;
+}
+
+.form-area h3 {
+    margin-bottom: 12px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 15px;
+    border: 1px solid #dce3ed;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #1768c5;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#mapa {
+    width: 100%;
+    height: 320px;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    background: #d9e9f5;
+}
+
+#mapa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.mapa-legenda {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    color: white;
+    background: linear-gradient(transparent,rgba(0,0,0,.8));
+}
+
+.mapa-legenda p {
+    color: white;
+    margin-top: 5px;
+}
+
+.occurrence {
+    padding: 16px 0;
+    border-bottom: 1px solid #dce1e8;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.occurrence p {
+    color: #718096;
+    margin-top: 5px;
+}
+
+.occurrence small {
+    display: block;
+    color: #8290a3;
+    margin-top: 5px;
+}
+
+.tag {
+    font-size: 12px;
+    background: #fff0c2;
+    color: #906500;
+    padding: 6px 10px;
+    border-radius: 20px;
+    height: fit-content;
+}
+
+.tag.green {
+    background: #d9f8ec;
+    color: #08794e;
+}
+
+/* HISTÓRIA */
+
+.hero {
+    text-align: center;
+    padding: 45px 20px;
+    margin-bottom: 25px;
+}
+
+.hero .icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.hero h1 span {
+    color: #55b8ff;
+}
+
+.hero p {
+    color: #dbeafe;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: auto;
+}
+
+.timeline {
+    border-left: 4px solid #1768c5;
+    padding-left: 22px;
+    margin: 20px 0 10px 8px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #1768c5;
+    border: 3px solid white;
+    border-radius: 50%;
+    left: -32px;
+    top: 4px;
+}
+
+.timeline-item strong {
+    color: #1768c5;
+    font-size: 19px;
+}
+
+.timeline-item p {
+    margin-top: 6px;
+}
+
+.housing-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.housing-card {
+    background: linear-gradient(145deg,#fff,#e9edf2 50%,#d5dbe3);
+    padding: 22px;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.housing-card:hover {
+    transform: translateY(-5px);
+}
+
+.housing-card .icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.housing-card h3 {
+    color: #1768c5;
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.housing-card p {
+    font-size: 14px;
+}
+
+.destaque {
+    background: linear-gradient(135deg,#123b68,#1768c5);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.destaque h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.destaque p {
+    color: #e5f1ff;
+}
+
+.contato {
+    background: linear-gradient(145deg,#fff,#d5dbe3);
+    border-radius: 15px;
+    padding: 22px;
+    margin-top: 20px;
+}
+
+.contato h3 {
+    color: #1768c5;
+    margin-bottom: 12px;
+}
+
+.contato a {
+    color: #1768c5;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.btn-link {
+    display: inline-block;
+    background: #1768c5;
+    color: white !important;
+    text-decoration: none;
+    padding: 13px 20px;
+    border-radius: 10px;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+#aviso {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    background: #16b981;
+    color: white;
+    padding: 18px 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #0003;
+    z-index: 9999;
+    display: none;
+    max-width: calc(100% - 40px);
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #dbeafe;
+    font-size: 12px;
+}
+
+footer p {
+    margin-top: 7px;
+}
+
+@media(max-width:600px) {
+    header { padding: 20px; }
+    .welcome h1 { font-size: 24px; }
+    .hero h1 { font-size: 27px; }
+    .section { padding: 18px; }
+    #mapa { height: 240px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🛡️ BAIRRO <span>PROTEGIDO</span></div>
+
+    <nav>
+        <button id="nav-inicio" class="active" onclick="mudarPagina('inicio')">
+            🏠 Início
+        </button>
+
+        <button id="nav-historia" onclick="mudarPagina('historia')">
+            🏛️ História e Moradia
+        </button>
+        <button type="button" href="AppDay.html" class="active" onclick="window.location.href='AppDay.html'">🏍️Honda Motos</button>
+    </nav>
+</header>
+
+<main>
+
+<!-- ================================= -->
+<!-- PÁGINA 1: BAIRRO PROTEGIDO -->
+<!-- ================================= -->
+
+<div id="inicio" class="page active">
+
+    <div class="welcome">
+        <h1>Olá, cidadão! 👋</h1>
+        <p>Juntos podemos construir um bairro mais seguro.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">📢</div>
+            <h3>Ocorrências registradas</h3>
+            <strong id="total">3</strong>
+        </div>
+
+        <div class="card">
+            <div class="icon">💡</div>
+            <h3>Problemas urbanos</h3>
+            <strong id="problemas">2</strong>
+        </div>
+
+        <div class="card">
+            <div class="icon">🤝</div>
+            <h3>Moradores participantes</h3>
+            <strong>128</strong>
+        </div>
+
+        <div class="card">
+            <div class="icon">✅</div>
+            <h3>Solicitações resolvidas</h3>
+            <strong>12</strong>
+        </div>
+
+    </div>
+
+    <section class="section">
+        <h2>🚀 Acesso rápido</h2>
+
+        <div class="actions">
+
+            <button class="action-btn btn-blue" onclick="mostrarFormulario('ocorrencia')">
+                📢 Registrar ocorrência
+            </button>
+
+            <button class="action-btn btn-green" onclick="mostrarFormulario('urbano')">
+                💡 Problema urbano
+            </button>
+
+            <button class="action-btn btn-yellow" onclick="mostrarAlertas()">
+                🔔 Ver alertas
+            </button>
+
+            <button class="action-btn btn-red" onclick="emergencia()">
+                🚨 Emergência
+            </button>
+
+        </div>
+
+        <div class="form-area" id="ocorrencia">
+            <h3>📢 Registrar ocorrência</h3>
+
+            <form onsubmit="registrar(event,'ocorrencia')">
+                <label>Tipo de ocorrência</label>
+                <select id="tipo" required>
+                    <option value="">Selecione</option>
+                    <option>Furto ou roubo</option>
+                    <option>Violência</option>
+                    <option>Atitude suspeita</option>
+                    <option>Vandalismo</option>
+                    <option>Outro</option>
+                </select>
+
+                <label>Local</label>
+                <input id="local" placeholder="Rua, bairro ou referência" required>
+
+                <label>Descrição</label>
+                <textarea id="descricao" placeholder="Descreva o que aconteceu..." required></textarea>
+
+                <button class="action-btn btn-blue" type="submit">Enviar registro</button>
+            </form>
+        </div>
+
+        <div class="form-area" id="urbano">
+            <h3>💡 Informar problema urbano</h3>
+
+            <form onsubmit="registrar(event,'urbano')">
+                <label>Problema identificado</label>
+                <select id="problema" required>
+                    <option value="">Selecione</option>
+                    <option>Poste sem iluminação</option>
+                    <option>Rua abandonada</option>
+                    <option>Terreno baldio</option>
+                    <option>Espaço público danificado</option>
+                    <option>Outro</option>
+                </select>
+
+                <label>Local do problema</label>
+                <input id="localUrbano" placeholder="Informe o endereço" required>
+
+                <label>Descrição</label>
+                <textarea id="descricaoUrbano" placeholder="Conte mais detalhes..." required></textarea>
+
+                <button class="action-btn btn-green" type="submit">Enviar solicitação</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>📍 Mapa da comunidade</h2>
+
+        <div id="mapa">
+            <img src="Imagens/maxresdefault.jpg" alt="Vista aérea de Presidente Venceslau">
+
+            <div class="mapa-legenda">
+                <h3>📍 Presidente Venceslau - SP</h3>
+                <p>Nossa cidade, nossa comunidade, nossa proteção.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="secao-registros">
+        <h2>🔔 Últimos registros</h2>
+
+        <div id="lista">
+            <div class="occurrence">
+                <div>
+                    <strong>💡 Iluminação pública</strong>
+                    <p>Rua das Flores</p>
+                </div>
+                <span class="tag">Pendente</span>
+            </div>
+
+            <div class="occurrence">
+                <div>
+                    <strong>📢 Vandalismo</strong>
+                    <p>Praça Central</p>
+                </div>
+                <span class="tag">Em análise</span>
+            </div>
+
+            <div class="occurrence">
+                <div>
+                    <strong>💡 Poste apagado</strong>
+                    <p>Avenida Principal</p>
+                </div>
+                <span class="tag green">Resolvido</span>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- ================================= -->
+<!-- PÁGINA 2: HISTÓRIA E MORADIA -->
+<!-- ================================= -->
+
+<div id="historia" class="page">
+
+    <div class="hero">
+        <div class="icon">🏛️</div>
+        <h1>História e <span>Moradia</span></h1>
+
+        <p>
+            Conheça a história de Presidente Venceslau,
+            sua evolução e os recursos que ajudam a
+            população a conquistar uma moradia digna.
+        </p>
+    </div>
+
+    <section class="section">
+        <h2>📖 História de Presidente Venceslau</h2>
+
+        <p>
+            Presidente Venceslau, localizada no interior
+            do estado de São Paulo, começou a se desenvolver
+            com a expansão da Estrada de Ferro Sorocabana,
+            em 1918.
+        </p>
+
+        <p>
+            Inicialmente, o povoado recebeu o nome de
+            Coroados e depois Perobal. Em 1921, passou a
+            se chamar Presidente Venceslau, em homenagem
+            ao presidente Wenceslau Braz.
+        </p>
+
+        <p>
+            Com o passar dos anos, a cidade recebeu
+            imigrantes de diferentes origens, que
+            contribuíram para seu desenvolvimento,
+            principalmente na agricultura e no comércio.
+        </p>
+
+        <p>
+            Em 2 de setembro de 1926, Presidente Venceslau
+            tornou-se município, sendo oficialmente
+            instalado em 13 de maio de 1927.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>📅 Linha do tempo da cidade</h2>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <strong>1918</strong>
+                <p>Expansão da Estrada de Ferro Sorocabana na região.</p>
+            </div>
+
+            <div class="timeline-item">
+                <strong>1921</strong>
+                <p>O povoado passa a se chamar Presidente Venceslau.</p>
+            </div>
+
+            <div class="timeline-item">
+                <strong>1926</strong>
+                <p>A cidade passa à categoria de município.</p>
+            </div>
+
+            <div class="timeline-item">
+                <strong>1927</strong>
+                <p>Instalação oficial do município, em 13 de maio.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>🏠 Recursos para moradia</h2>
+
+        <p>
+            Ter uma moradia adequada é fundamental
+            para a qualidade de vida. Existem serviços
+            e iniciativas que ajudam a população.
+        </p>
+
+        <div class="housing-cards">
+
+            <div class="housing-card">
+                <div class="icon">🏘️</div>
+                <h3>Habitação popular</h3>
+                <p>
+                    Programas habitacionais ajudam famílias
+                    a conquistar a casa própria por meio
+                    de critérios sociais e de renda.
+                </p>
+            </div>
+
+            <div class="housing-card">
+                <div class="icon">💧</div>
+                <h3>Água e saneamento</h3>
+                <p>
+                    O abastecimento de água e o tratamento
+                    de esgoto são essenciais para a saúde
+                    e o bem-estar dos moradores.
+                </p>
+            </div>
+
+            <div class="housing-card">
+                <div class="icon">💡</div>
+                <h3>Energia elétrica</h3>
+                <p>
+                    A eletricidade permite iluminação,
+                    funcionamento de equipamentos e
+                    conforto nas residências.
+                </p>
+            </div>
+
+            <div class="housing-card">
+                <div class="icon">🛣️</div>
+                <h3>Infraestrutura urbana</h3>
+                <p>
+                    Ruas pavimentadas, iluminação pública,
+                    transporte e coleta de lixo melhoram
+                    a qualidade de vida nos bairros.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>🏡 Programas habitacionais</h2>
+
+        <p>
+            Algumas iniciativas públicas ajudam a ampliar
+            o acesso à moradia para famílias que precisam
+            de apoio.
+        </p>
+
+        <div class="destaque">
+            <h3>🏠 CDHU / Casa Paulista</h3>
+
+            <p>
+                Em novembro de 2025, foram entregues
+                72 moradias do Conjunto Habitacional
+                Mauro Villanova, em Presidente Venceslau.
+            </p>
+        </div>
+
+        <div class="destaque">
+            <h3>🏘️ Minha Casa, Minha Vida</h3>
+
+            <p>
+                Em 2026, houve processo de seleção
+                municipal para 20 unidades habitacionais,
+                com cadastro reserva.
+            </p>
+
+            <p>
+                Os programas possuem critérios de
+                participação e períodos de inscrição
+                definidos em edital.
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>🤝 Onde buscar orientação?</h2>
+
+        <p>
+            O CRAS é um serviço público de assistência
+            social que atende famílias e oferece orientação
+            sobre serviços e programas sociais.
+        </p>
+
+        <div class="contato">
+            <h3>📍 CRAS de Presidente Venceslau</h3>
+
+            <p>
+                Procure a unidade municipal para confirmar
+                endereço, horários e serviços disponíveis.
+            </p>
+
+            <a
+                href="https://www.presidentevenceslau.sp.gov.br/secretarias/detalhes?id=47-cras---centro-de-referencia-da-assistencia-social"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-link">
+                Conhecer o CRAS
+            </a>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>💙 Nossa cidade, nosso futuro</h2>
+
+        <p>
+            Conhecer a história de Presidente Venceslau
+            é valorizar suas origens e as pessoas que
+            ajudaram a construir a cidade.
+        </p>
+
+        <p>
+            Investir em moradia, infraestrutura e
+            qualidade de vida é essencial para construir
+            bairros melhores e uma comunidade mais segura.
+        </p>
+
+        <button class="action-btn btn-blue" onclick="mudarPagina('inicio')">
+            ← Voltar ao início
+        </button>
+    </section>
+
+</div>
+
+</main>
+
+<div id="aviso" role="status" aria-live="polite"></div>
+
+<footer>
+    🛡️ Bairro Protegido © 2026
+    <p>História, moradia e participação cidadã.</p>
+    <p>Protótipo demonstrativo — não substitui canais oficiais de emergência.</p>
+</footer>
+
+<script>
+
+let total = 3;
+let problemas = 2;
+let temporizadorAviso;
+
+function mudarPagina(pagina) {
+
+    document.querySelectorAll('.page').forEach(item => {
+        item.classList.remove('active');
+    });
+
+    document.getElementById(pagina).classList.add('active');
+
+    document.querySelectorAll('nav button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    document.getElementById('nav-' + pagina).classList.add('active');
+
+    document.querySelectorAll('.form-area').forEach(form => {
+        form.style.display = 'none';
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+function mostrarFormulario(id) {
+
+    document.querySelectorAll('.form-area').forEach(form => {
+        form.style.display = 'none';
+    });
+
+    const formulario = document.getElementById(id);
+    formulario.style.display = 'block';
+
+    formulario.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+}
+
+function notificar(mensagem, cor = '#16b981', duracao = 3000) {
+
+    const aviso = document.getElementById('aviso');
+
+    aviso.style.background = cor;
+    aviso.textContent = '✓ ' + mensagem;
+    aviso.style.display = 'block';
+
+    clearTimeout(temporizadorAviso);
+
+    temporizadorAviso = setTimeout(() => {
+        aviso.style.display = 'none';
+    }, duracao);
+}
+
+function registrar(event, tipo) {
+
+    event.preventDefault();
+
+    let titulo, local, descricao;
+
+    if (tipo === 'ocorrencia') {
+
+        titulo = document.getElementById('tipo').value;
+        local = document.getElementById('local').value;
+        descricao = document.getElementById('descricao').value;
+
+        total++;
+        document.getElementById('total').textContent = total;
+
+    } else {
+
+        titulo = document.getElementById('problema').value;
+        local = document.getElementById('localUrbano').value;
+        descricao = document.getElementById('descricaoUrbano').value;
+
+        problemas++;
+        document.getElementById('problemas').textContent = problemas;
+    }
+
+    const registro = document.createElement('div');
+    registro.className = 'occurrence';
+
+    const informacoes = document.createElement('div');
+    const nome = document.createElement('strong');
+    const endereco = document.createElement('p');
+    const detalhe = document.createElement('small');
+    const status = document.createElement('span');
+
+    nome.textContent = (tipo === 'urbano' ? '💡 ' : '📢 ') + titulo;
+    endereco.textContent = local;
+    detalhe.textContent = descricao;
+
+    status.className = 'tag';
+    status.textContent = 'Novo registro';
+
+    informacoes.append(nome, endereco, detalhe);
+    registro.append(informacoes, status);
+
+    document.getElementById('lista').prepend(registro);
+
+    event.target.reset();
+
+    document.querySelectorAll('.form-area').forEach(form => {
+        form.style.display = 'none';
+    });
+
+    notificar(tipo === 'ocorrencia'
+        ? 'Ocorrência registrada com sucesso!'
+        : 'Problema urbano registrado com sucesso!');
+}
+
+function mostrarAlertas() {
+
+    notificar('Confira os registros recentes da comunidade.','#d99b18');
+
+    document.getElementById('secao-registros').scrollIntoView({
+        behavior: 'smooth'
+    });
+}
+
+function emergencia() {
+
+    notificar(
+        'Polícia Militar: 190 | Bombeiros: 193. Este aplicativo não envia chamados.',
+        '#dc3545',
+        6000
+    );
+}
+
+</script>
+
+</body>
+</html>
